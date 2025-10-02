@@ -1,0 +1,268 @@
+/* --- ESTILOS GLOBAIS E VARIÁVEIS --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+:root {
+    --cor-primaria: #3498db; /* Um azul amigável */
+    --cor-texto: #333;
+    --cor-fundo: #f4f4f4;
+    --cor-branca: #fff;
+    --cor-borda: #ddd;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- COMPONENTES REUTILIZÁVEIS (HEADER, FOOTER, BOTÕES) --- */
+header, footer {
+    background-color: var(--cor-branca);
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--cor-primaria);
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--cor-texto);
+    font-weight: 700;
+    padding-bottom: 5px;
+    transition: color 0.3s, border-bottom-color 0.3s;
+}
+
+nav a:hover {
+    color: var(--cor-primaria);
+}
+
+/* Estilo que destaca o link da página atual */
+nav a.active {
+    color: var(--cor-primaria);
+    border-bottom: 2px solid var(--cor-primaria);
+}
+
+footer {
+    text-align: center;
+    margin-top: 2rem;
+    border-top: 1px solid var(--cor-borda);
+    border-bottom: none;
+}
+
+.cta-button {
+     display: inline-block;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branca);
+    padding: 15px 35px; 
+    border-radius: 30px; 
+    text-decoration: none;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 1.5rem; 
+}
+
+.cta-button:hover {
+    background-color: #2980b9; /* Um azul mais escuro */
+}
+
+/* Estilo da sua "marca registrada" no rodapé */
+.nome-destaque {
+    font-weight: bold;
+    color: var(--cor-primaria);
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 5px var(--cor-primaria); }
+    50% { text-shadow: 0 0 15px var(--cor-primaria); }
+}
+
+/* --- ESTILOS ESPECÍFICOS DE CADA PÁGINA --- */
+
+/* Página HOME */
+.hero-home {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(https://picsum.photos/seed/camera/1200/800);
+    background-size: cover;
+    background-position: center;
+    color: var(--cor-branca);
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* --- SEÇÃO 'SOBRE' (HOME PAGE) --- */
+.about-section {
+    padding: 4rem 0; /* Espaçamento interno da seção */
+    background-color: var(--cor-branca); /* Um fundo branco para destacar */
+}
+
+/* Container do conteúdo da seção sobre */
+.about-content {
+    display: flex; /* Usamos Flexbox para criar o layout de duas colunas */
+    align-items: center; /* Alinha a imagem e o texto verticalmente */
+    gap: 3rem; /* Espaço entre a imagem e o texto */
+}
+
+/* A "caixa" da imagem e do texto, cada uma ocupará metade do espaço */
+.about-image, .about-text {
+    flex: 1; /* Faz com que cada item ocupe 50% da largura */
+}
+
+.about-image img {
+    width: 100%; /* Faz a imagem ser responsiva à sua "caixa" */
+    border-radius: 8px; /* Bordas arredondadas na imagem */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* Sombra suave */
+}
+
+.about-text h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--cor-primaria);
+}
+
+.about-text p {
+    margin-bottom: 1rem;
+    color: #666; /* Um cinza um pouco mais escuro para o texto */
+}
+
+/* ======================================================= */
+/* FIM DO NOVO BLOCO DE CÓDIGO */
+/* ======================================================= */
+
+.hero-home h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* Páginas PORTFÓLIO e CONTATO */
+.portfolio-section, .contact-section {
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.subtitle {
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+    color: #666;
+}
+
+/* Galeria de Fotos */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Formulário de Contato */
+#contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+}
+
+/* Estilo da mensagem de erro (inicialmente invisível, pois não tem texto) */
+.error-message {
+    color: #e74c3c; /* Vermelho para erro */
+    font-size: 0.9rem;
+    margin-top: 5px;
+    min-height: 1em; /* Garante que o layout não "pule" quando a mensagem aparecer */
+}
+
+/* --- ESTILOS DE VALIDAÇÃO DE FORMULÁRIO --- */
+
+/* Estiliza o campo de input/textarea quando ele tem a classe 'error' */
+.form-group input.error,
+.form-group textarea.error {
+    border-color: #e74c3c; /* Adiciona uma borda vermelha para indicar o erro */
+}
+
+/* Estilo para a mensagem de sucesso que aparecerá */
+.success-message {
+    background-color: #2ecc71; /* Fundo verde */
+    color: var(--cor-branca);
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    /* ... suas outras regras responsivas ... */
+
+    /* ADICIONE ESTA NOVA REGRA PARA A SEÇÃO 'SOBRE' */
+    .about-content {
+        flex-direction: column; /* Faz as colunas virarem linhas (empilhando) */
+        text-align: center; /* Centraliza o texto no celular */
+    }
+
+}
